@@ -9,6 +9,7 @@ import {
   open,
   showHUD,
 } from "@raycast/api";
+import { useCachedState } from "@raycast/utils";
 import { useEffect, useState } from "react";
 import { playStation } from "./utils/player";
 import { Station } from "./types/station";
@@ -59,11 +60,21 @@ async function openBrowseStations() {
   }
 }
 
+interface MenuState {
+  stations: Station[];
+  favoriteIds: string[];
+  recentIds: string[];
+  streams: RunningStream[];
+}
+
+const EMPTY_STATE: MenuState = { stations: [], favoriteIds: [], recentIds: [], streams: [] };
+
 export default function Command() {
-  const [stations, setStations] = useState<Station[]>([]);
-  const [favoriteIds, setFavoriteIds] = useState<string[]>([]);
-  const [recentIds, setRecentIds] = useState<string[]>([]);
-  const [streams, setStreams] = useState<RunningStream[]>([]);
+  // Every run of a menu bar command starts from scratch. Starting from the state the menu last
+  // showed, and replacing it in one step once everything is loaded, keeps the title from flashing
+  // through "nothing playing" and "SomaFM" on the way to the station name.
+  const [state, setState] = useCachedState<MenuState>("menu-bar-state", EMPTY_STATE);
+  const { stations, favoriteIds, recentIds, streams } = state;
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
@@ -78,10 +89,12 @@ export default function Command() {
         getRecentlyPlayed(),
       ]);
       const fresh = running.length > 0 || environment.launchType === LaunchType.UserInitiated;
-      setStreams(running);
-      setFavoriteIds(favorites);
-      setRecentIds(recent.map((item) => item.stationId));
-      setStations(await getStations(fresh));
+      setState({
+        streams: running,
+        favoriteIds: favorites,
+        recentIds: recent.map((item) => item.stationId),
+        stations: await getStations(fresh),
+      });
     } catch (error) {
       console.error("Failed to load menu bar state:", error);
     } finally {
