@@ -1,6 +1,6 @@
 {
   "$schema": "https://www.raycast.com/schemas/extension.json",
-  "name": "somafm-for-raycast",
+  "name": "somafm",
   "title": "Somafm for Raycast",
   "description": "Browse and play SomaFM internet radio stations with smart player detection, favorites, and now playing information",
   "icon": "extension-icon.png",
