@@ -1,5 +1,15 @@
 # SomaFM for Raycast Changelog
 
+## [Playback Controls] - {PR_MERGE_DATE}
+
+### Added
+- Menu bar shows the playing station and current song, with a Stop button (⌘S)
+- Stop Somafm Playback command, which you can bind to a hotkey
+- Stop Playback action (⌘⇧S) in Browse Stations
+
+### Fixed
+- Playing a station now stops the one already playing, instead of stacking up hidden VLC players
+
 ## [Initial Version] - {PR_MERGE_DATE}
 
 ### Added
