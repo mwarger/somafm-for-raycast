@@ -6,10 +6,6 @@ import { Station } from "../types/station";
 import { addToRecentlyPlayed } from "./storage";
 import { refreshMenuBar, stopPlayback } from "./playback";
 
-interface Preferences {
-  audioPlayer: "auto" | "iina" | "vlc" | "music" | "browser";
-}
-
 const execAsync = promisify(exec);
 
 async function checkPlayerInstalled(player: string): Promise<boolean> {

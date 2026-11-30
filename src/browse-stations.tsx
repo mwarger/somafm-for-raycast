@@ -10,13 +10,8 @@ import { getRecentlyPlayed, RecentItem, clearRecentlyPlayed } from "./utils/stor
 import { useViewMode } from "./hooks/useViewMode";
 import { useViewOptions } from "./hooks/useViewOptions";
 
-interface Preferences {
-  showStationImages: boolean;
-  defaultView: "grid" | "list";
-}
-
 export default function Command() {
-  const preferences = getPreferenceValues<Preferences>();
+  const preferences = getPreferenceValues<Preferences.BrowseStations>();
   const [stations, setStations] = useState<Station[]>([]);
   const [recentlyPlayed, setRecentlyPlayed] = useState<RecentItem[]>([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -210,6 +205,7 @@ export default function Command() {
       <ActionPanel>
         <Action
           title="Play Station"
+          icon={Icon.Play}
           onAction={() => playStation(station)}
           shortcut={numberKey ? { modifiers: [], key: numberKey as Keyboard.KeyEquivalent } : undefined}
         />
@@ -217,7 +213,7 @@ export default function Command() {
           title={isFavorite(station.id) ? "Remove from Favorites" : "Add to Favorites"}
           icon={Icon.Star}
           onAction={() => toggleFavoriteStation(station.id, station.title)}
-          shortcut={{ modifiers: ["cmd"], key: "d" }}
+          shortcut={Keyboard.Shortcut.Common.Pin}
         />
         <Action
           title={`Switch to ${viewMode === "grid" ? "List" : "Grid"} View`}

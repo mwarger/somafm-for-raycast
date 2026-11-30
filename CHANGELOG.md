@@ -3,16 +3,34 @@
 ## [Playback Controls] - {PR_MERGE_DATE}
 
 ### Added
-- Menu bar shows the playing station and current song, with a Stop button (⌘S)
-- Stop Somafm Playback command, which you can bind to a hotkey
+
+- Menu bar shows the playing station and current song, with a Stop item (⌘S)
+- Stop SomaFM Playback command, which you can bind to a hotkey
 - Stop Playback action (⌘⇧S) in Browse Stations
+- Menu bar lists recently played stations when you have no favorites
 
 ### Fixed
-- Playing a station now stops the one already playing, instead of stacking up hidden VLC players
 
-## [Initial Version] - {PR_MERGE_DATE}
+- Playing a station now stops the one already playing, instead of stacking up hidden VLC players
+- Menu bar no longer flashes while it refreshes
+
+## [Security Fix] - 2026-03-17
+
+- Bump lodash/lodash-es to fix prototype pollution vulnerability (CVE-2025-13465)
+
+## [Fixes] - 2026-03-03
+
+### Fixed
+
+- Fixed player launch flow to avoid false failure on successful app launch.
+- Suppressed error toasts during silent station auto-refresh.
+- Fixed Menu Bar fallback action to open `browse-stations`.
+- Fixed grouped-view keyboard shortcut indexing consistency.
+
+## [Initial Version] - 2025-07-02
 
 ### Added
+
 - Browse 40+ SomaFM radio stations in Grid or List view
 - Smart media player detection (IINA, VLC, Music.app)
 - Real-time search across station names, genres, and descriptions
