@@ -1,6 +1,12 @@
 # SomaFM for Raycast Changelog
 
-## [Playback Controls] - {PR_MERGE_DATE}
+## [SomaFM Widgets] - {PR_MERGE_DATE}
+
+- Play recent or favorite stations from Root Search.
+- Choose stations by number in the Favorites widget. A red Stop icon marks the station playing in background VLC.
+- See the current song and station artwork, open song history, and stop background VLC playback.
+
+## [Playback Controls] - 2026-12-02
 
 ### Added
 
