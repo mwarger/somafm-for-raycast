@@ -52,11 +52,11 @@ describe("SomaFM Player widget", () => {
     vi.useRealTimers();
   });
 
-  it("shows the live station without a duration and stops only on request", async () => {
+  it("shows the full song as the title and the station as the artist, and stops only on request", async () => {
     const { media, primary } = renderPlayer({ streams });
     expect(media).toMatchObject({
-      title: groove.title,
-      artist: groove.lastPlaying,
+      title: groove.lastPlaying,
+      artist: groove.title,
       artwork: groove.largeimage,
       isPlaying: true,
     });
@@ -66,6 +66,11 @@ describe("SomaFM Player widget", () => {
     await primary.onAction();
     expect(stopPlayback).toHaveBeenCalledOnce();
     expect(refreshMenuBar).toHaveBeenCalledOnce();
+  });
+
+  it("uses the station name as the title when song metadata is missing", () => {
+    const { media } = renderPlayer({ streams, stations: [{ ...groove, lastPlaying: "  " }] });
+    expect(media).toMatchObject({ title: groove.title, artist: "Live Radio" });
   });
 
   it("keeps Stop available when the playing station cannot be identified", () => {
