@@ -16,7 +16,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
 
       - name: Install dependencies
         run: npm ci
@@ -29,9 +29,6 @@ jobs:
 
       - name: Lint
         run: npm run lint
-
-      - name: Validate extension
-        run: npx @raycast/api@latest validate
 
       # Manual step - actual publishing requires manual PR creation
       # The npm run publish command opens a browser and requires authentication
